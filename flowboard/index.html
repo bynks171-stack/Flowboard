@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flowboard | Kanban</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">▦</span>
+      <span>Flowboard</span>
+    </div>
+    <span class="top-label">PERSONAL WORKSPACE</span>
+  </header>
+
+  <main class="container">
+    <div class="intro">
+      <div>
+        <div class="eyebrow">YOUR WORKSPACE / BOARD 01</div>
+        <h1>My Kanban Board<span class="period">.</span></h1>
+        <p>Keep things moving, one task at a time.</p>
+      </div>
+      <button id="add-task" class="primary" type="button">＋ New task</button>
+    </div>
+
+    <div class="toolbar">
+      <span class="status-dot"></span>
+      <span>All tasks</span>
+      <span class="total" id="total">0</span>
+      <span class="hint">Drag cards between columns or use the move selector</span>
+    </div>
+
+    <div id="notice" class="notice" role="status"></div>
+
+    <section class="board" aria-label="Kanban board">
+      <div class="column">
+        <div class="column-heading">
+          <span class="badge todo">●</span>
+          <h2>To Do</h2>
+          <span class="count" id="count-todo">0</span>
+        </div>
+        <div id="list-todo" class="task-list" aria-label="To Do tasks"></div>
+      </div>
+
+      <div class="column">
+        <div class="column-heading">
+          <span class="badge doing">●</span>
+          <h2>In Progress</h2>
+          <span class="count" id="count-doing">0</span>
+        </div>
+        <div id="list-doing" class="task-list" aria-label="In Progress tasks"></div>
+      </div>
+
+      <div class="column">
+        <div class="column-heading">
+          <span class="badge done">●</span>
+          <h2>Done</h2>
+          <span class="count" id="count-done">0</span>
+        </div>
+        <div id="list-done" class="task-list" aria-label="Done tasks"></div>
+      </div>
+    </section>
+
+    <footer>FLOWBOARD <span>·</span> Your board saves automatically in this browser</footer>
+  </main>
+
+  <dialog id="task-dialog" aria-labelledby="dialog-heading">
+    <form id="task-form">
+      <h2 id="dialog-heading">New task</h2>
+      <input id="editing-id" type="hidden">
+
+      <label for="task-title">Task title</label>
+      <input
+        id="task-title"
+        type="text"
+        maxlength="100"
+        required
+        placeholder="What needs to be done?"
+      >
+
+      <label for="task-description">Description (optional)</label>
+      <textarea
+        id="task-description"
+        maxlength="500"
+        rows="4"
+        placeholder="Add a few details..."
+      ></textarea>
+
+      <label for="task-column">Column</label>
+      <select id="task-column">
+        <option value="todo">To Do</option>
+        <option value="doing">In Progress</option>
+        <option value="done">Done</option>
+      </select>
+
+      <p id="form-error" role="alert"></p>
+
+      <div class="dialog-actions">
+        <button id="cancel-task" type="button" class="secondary">Cancel</button>
+        <button class="primary" type="submit">Save task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="dist/main.js"></script>
+</body>
+
+</html>
